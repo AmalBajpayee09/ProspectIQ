@@ -1,0 +1,12 @@
+prospectiq_dbt:
+  target: prod
+  outputs:
+    prod:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GOOGLE_CLOUD_PROJECT') }}"
+      dataset: dbt_prod
+      location: europe-west1
+      threads: 4
+      timeout_seconds: 300
+      priority: interactive

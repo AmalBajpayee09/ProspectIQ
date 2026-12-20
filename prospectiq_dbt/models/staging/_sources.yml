@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: prospectiq_staging
+    database: "{{ env_var('GOOGLE_CLOUD_PROJECT') }}"
+    schema: prospectiq_staging
+    tables:
+      - name: stg_bank_marketing
+
+  - name: prospectiq_dwh
+    database: "{{ env_var('GOOGLE_CLOUD_PROJECT') }}"
+    schema: prospectiq_dwh
+    tables:
+      - name: dim_customer
+      - name: dim_economic
+      - name: dim_campaign
+      - name: fact_campaign_contact
